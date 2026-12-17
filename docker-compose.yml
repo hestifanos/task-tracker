@@ -1,0 +1,4 @@
+services:
+  node:    { build: ./backend-node,    ports: ["8001:8001"] }
+  fastapi: { build: ./backend-fastapi, ports: ["8002:8002"] }
+  spring:  { build: ./backend-spring,  ports: ["8003:8003"] }

@@ -1,0 +1,24 @@
+openapi: 3.0.3
+info: {title: Task Tracker API, version: 1.0.0}
+paths:
+  /api/info:
+    get: {summary: Which backend is running, responses: {'200': {description: 'backend and language names'}}}
+  /api/tasks:
+    get: {summary: List tasks, responses: {'200': {description: OK}}}
+    post:
+      summary: Create a task
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/NewTask'}}}}
+      responses: {'201': {description: Created}, '400': {description: title must be 1-120 chars}}
+  /api/tasks/{id}:
+    parameters: [{name: id, in: path, required: true, schema: {type: integer}}]
+    patch:
+      summary: Update title and/or done
+      requestBody: {content: {application/json: {schema: {$ref: '#/components/schemas/TaskPatch'}}}}
+      responses: {'200': {description: OK}, '400': {description: Invalid body}, '404': {description: Not found}}
+    delete:
+      summary: Delete a task
+      responses: {'204': {description: Deleted}, '404': {description: Not found}}
+components:
+  schemas:
+    NewTask: {type: object, required: [title], properties: {title: {type: string, minLength: 1, maxLength: 120}}}
+    TaskPatch: {type: object, properties: {title: {type: string, minLength: 1, maxLength: 120}, done: {type: boolean}}}
