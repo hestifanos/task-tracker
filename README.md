@@ -36,4 +36,4 @@ docker compose up --build
 ## What I learned comparing the stacks
 Implementing the same task API in Express, FastAPI, and Spring Boot highlighted different patterns: compact route handlers in Express, typed request validation in FastAPI, and controller/model separation in Spring Boot. For this small in-memory API, each implements the contract well; the best fit depends on team experience and project needs.
 
-See `DEMO.md` for how to record one demo video per backend.
+
