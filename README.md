@@ -9,7 +9,7 @@ flowchart LR
   UI[React + Vite UI] -->|REST /api/tasks| N[Express :8001]
   UI --> F[FastAPI :8002]
   UI --> S[Spring Boot :8003]
-  C[(contrat .yaml)] -.contract.- N
+  C[(contrat.yaml)] -.contract.- N
   C -.contract.- F
   C -.contract.- S
 ```
